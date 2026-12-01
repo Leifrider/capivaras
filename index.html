@@ -1,77 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6fa">
-  <meta name="description" content="listaJá — organize suas tarefas de forma simples.">
-  <title>listaJá — suas tarefas em ordem</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capivaras — Organize suas tarefas sem pressa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="components.css" />
 </head>
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="listaJá início">
-        <span class="brand-mark" aria-hidden="true">✓</span>
-        <span>lista<span class="brand-accent">Já</span></span>
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 13C7 9.5 10.5 7 15.5 7H22C25.5 7 28 9.5 28 13.5V16.5C28 19.5 25.8 21.5 22.5 21.5H19V25.5C19 26.3 18.3 27 17.5 27H16C15.2 27 14.5 26.3 14.5 25.5V21.5H11.5V25.5C11.5 26.3 10.8 27 10 27H8.5C7.7 27 7 26.3 7 25.5V13Z" fill="currentColor"/>
+            <path d="M10.5 7.5C9.5 5.5 7.5 5.5 7 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="22" cy="12" r="1.4" fill="#7c4d34"/>
+            <path d="M25.5 14.5C26.5 14.5 27.5 15 27.8 15.8" stroke="#7c4d34" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>capi<span class="brand-accent">varas</span></span>
       </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">
-        <span id="themeIcon" aria-hidden="true">☾</span>
-        <span class="theme-label">Tema</span>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <span id="themeIcon">🌙</span>
+        <span class="theme-label" id="themeLabel">Modo escuro</span>
       </button>
     </header>
 
     <main>
       <section class="intro">
         <div>
-          <p class="eyebrow">SEU DIA, DO SEU JEITO</p>
-          <h1>Organize suas ideias.<br><span>Faça acontecer.</span></h1>
-          <p class="intro-copy">Um passo de cada vez. Coloque suas tarefas em ordem e acompanhe seu progresso.</p>
+          <p class="eyebrow">PRODUTIVIDADE NO SEU RITMO</p>
+          <h1>Organize o dia com a calma das <span>capivaras.</span></h1>
+          <p class="intro-copy">
+            Anote pendências, defina prioridades e acompanhe seu progresso sem estresse — tudo no seu tempo, com foco no que realmente importa.
+          </p>
         </div>
-        <div class="progress-card" aria-live="polite">
-          <div class="progress-top"><span>Seu progresso</span><strong id="progressPercent">0%</strong></div>
-          <div class="progress-track"><span id="progressBar"></span></div>
-          <p id="progressText">Carregando suas tarefas...</p>
-        </div>
+
+        <aside class="progress-card" aria-label="Resumo de progresso">
+          <div class="progress-top">
+            <span>Ritmo de hoje</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <span id="progressFill"></span>
+          </div>
+          <p id="progressSummary">Nenhuma tarefa concluída ainda. Tudo tranquilo por aqui.</p>
+        </aside>
       </section>
 
-      <section class="workspace">
+      <section class="workspace" aria-labelledby="workspaceTitle">
         <div class="section-heading">
           <div>
             <p class="eyebrow">PAINEL DE TAREFAS</p>
-            <h2>Minha lista</h2>
+            <h2 id="workspaceTitle">Suas atividades</h2>
           </div>
-          <span class="task-count" id="taskCount">0 tarefas</span>
+          <span class="task-count" id="taskCountBadge">0 tarefas</span>
         </div>
 
-        <task-form></task-form>
+        <form class="task-form" id="taskForm">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="O que vamos resolver com tranquilidade hoje?"
+            autocomplete="off"
+            required
+          />
+          <select id="prioritySelect" aria-label="Prioridade da tarefa">
+            <option value="low">Tranquila</option>
+            <option value="medium" selected>Normal</option>
+            <option value="high">Urgente</option>
+          </select>
+          <button type="submit" class="btn-primary">Adicionar</button>
+        </form>
 
         <div class="list-toolbar">
-          <div class="filter-tabs" role="group" aria-label="Filtrar tarefas">
-            <button class="filter-tab active" data-filter="all" type="button">Todas</button>
-            <button class="filter-tab" data-filter="pending" type="button">Pendentes</button>
-            <button class="filter-tab" data-filter="done" type="button">Concluídas</button>
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar tarefas">
+            <button type="button" class="filter-tab active" data-filter="all">Todas</button>
+            <button type="button" class="filter-tab" data-filter="pending">Pendentes</button>
+            <button type="button" class="filter-tab" data-filter="completed">Concluídas</button>
           </div>
-          <label class="sort-control">Ordenar
+
+          <label class="sort-control" for="sortSelect">
+            Ordenar por:
             <select id="sortSelect">
-              <option value="created">Mais recentes</option>
-              <option value="due">Vencimento</option>
+              <option value="newest">Mais recentes</option>
               <option value="priority">Prioridade</option>
+              <option value="alpha">Ordem alfabética</option>
             </select>
           </label>
         </div>
 
-        <div id="statusMessage" class="status-message" role="status" aria-live="polite">Conectando ao Supabase...</div>
-        <task-list></task-list>
+        <p class="status-message" id="statusMessage" role="status"></p>
+
+        <ul class="task-list" id="taskList"></ul>
       </section>
     </main>
 
-    <footer>Feito para tirar as ideias da cabeça e colocar em movimento.</footer>
+    <footer>
+      Capivaras — Feito para manter a mente leve e o dia organizado.
+    </footer>
   </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

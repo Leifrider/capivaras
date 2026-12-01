@@ -35,7 +35,8 @@ button { cursor: pointer; }
 .page-shell { width: min(100% - 40px, 980px); margin: 0 auto; }
 .topbar { height: 88px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 800 25px Manrope, sans-serif; letter-spacing: -1.2px; }
-.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--accent); color: #ffffff; font-size: 19px; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--accent); color: #ffffff; }
+:root[data-theme="dark"] .brand-mark { color: #17120f; }
 .brand-accent { color: var(--accent); }
 .theme-toggle { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 9px 13px; font-size: 13px; transition: border-color .2s; }
 .theme-toggle:hover { border-color: var(--accent); }
@@ -45,13 +46,13 @@ button { cursor: pointer; }
 h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -1.5px; }
 h1 { font-size: clamp(36px, 5vw, 53px); line-height: 1.12; margin: 0; }
 h1 span { color: var(--accent); }
-.intro-copy { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 430px; margin: 16px 0 0; }
+.intro-copy { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 450px; margin: 16px 0 0; }
 .progress-card { width: 265px; flex: 0 0 265px; padding: 19px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); }
 .progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
 .progress-top strong { color: var(--accent); font-size: 19px; font-family: Manrope, sans-serif; }
 .progress-track { height: 7px; border-radius: 10px; background: var(--surface-soft); margin: 14px 0 10px; overflow: hidden; }
 .progress-track span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .25s; }
-.progress-card p { color: var(--muted); font-size: 11px; margin: 0; }
+.progress-card p { color: var(--muted); font-size: 11px; margin: 0; line-height: 1.45; }
 .workspace { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 29px; box-shadow: var(--shadow); }
 .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 23px; }
 .section-heading .eyebrow { margin-bottom: 5px; }
