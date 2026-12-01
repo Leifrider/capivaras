@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="listaJá — organize suas tarefas de forma simples.">
+  <title>listaJá — suas tarefas em ordem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="listaJá início">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>lista<span class="brand-accent">Já</span></span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+        <span class="theme-label">Tema</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">SEU DIA, DO SEU JEITO</p>
+          <h1>Organize suas ideias.<br><span>Faça acontecer.</span></h1>
+          <p class="intro-copy">Um passo de cada vez. Coloque suas tarefas em ordem e acompanhe seu progresso.</p>
+        </div>
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-top"><span>Seu progresso</span><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p id="progressText">Carregando suas tarefas...</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PAINEL DE TAREFAS</p>
+            <h2>Minha lista</h2>
+          </div>
+          <span class="task-count" id="taskCount">0 tarefas</span>
+        </div>
+
+        <task-form></task-form>
+
+        <div class="list-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filtrar tarefas">
+            <button class="filter-tab active" data-filter="all" type="button">Todas</button>
+            <button class="filter-tab" data-filter="pending" type="button">Pendentes</button>
+            <button class="filter-tab" data-filter="done" type="button">Concluídas</button>
+          </div>
+          <label class="sort-control">Ordenar
+            <select id="sortSelect">
+              <option value="created">Mais recentes</option>
+              <option value="due">Vencimento</option>
+              <option value="priority">Prioridade</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite">Conectando ao Supabase...</div>
+        <task-list></task-list>
+      </section>
+    </main>
+
+    <footer>Feito para tirar as ideias da cabeça e colocar em movimento.</footer>
+  </div>
+</body>
+</html>
